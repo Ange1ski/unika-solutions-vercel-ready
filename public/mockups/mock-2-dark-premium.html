@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIKA Solutions — Мокап 2: Тёмный премиум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #09090b;
+  --surface: #18181b;
+  --surface-2: #27272a;
+  --text: #fafafa;
+  --text-secondary: #a1a1aa;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --border: #27272a;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(9,9,11,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+nav .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 18px;
+  letter-spacing: -0.5px;
+}
+.logo-u { color: var(--accent); }
+nav ul { display: flex; gap: 28px; list-style: none; }
+nav a { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+nav a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--accent); color: #000; padding: 7px 18px;
+  border-radius: 6px; font-size: 13px; font-weight: 700;
+  text-decoration: none; transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.9; }
+
+/* HERO */
+.hero {
+  padding: 180px 0 120px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block; padding: 6px 16px; border-radius: 20px;
+  border: 1px solid var(--border); color: var(--text-secondary);
+  font-size: 12px; font-weight: 500; margin-bottom: 32px;
+  letter-spacing: 0.5px;
+}
+.hero h1 {
+  font-family: var(--font-display); font-size: 56px; font-weight: 800;
+  line-height: 1.1; letter-spacing: -2px; max-width: 720px;
+  margin: 0 auto 24px;
+}
+.hero h1 em {
+  font-style: normal; color: var(--accent);
+}
+.hero p {
+  font-size: 17px; color: var(--text-secondary); line-height: 1.7;
+  max-width: 520px; margin: 0 auto 40px;
+}
+.hero-buttons { display: flex; gap: 12px; justify-content: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #000; padding: 13px 28px;
+  border-radius: 8px; font-size: 15px; font-weight: 700;
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); color: var(--text); padding: 13px 28px;
+  border-radius: 8px; font-size: 15px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--text-secondary); background: var(--surface); }
+
+/* TRUST BAR */
+.trust-bar {
+  padding: 48px 0; border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.trust-bar .container {
+  display: flex; justify-content: center; gap: 64px; align-items: center;
+}
+.trust-item { text-align: center; }
+.trust-value {
+  font-family: var(--font-display); font-size: 28px; font-weight: 800;
+  color: var(--accent);
+}
+.trust-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; font-weight: 500; }
+
+/* SECTIONS */
+section { padding: 100px 0; }
+.section-label {
+  font-size: 12px; font-weight: 600; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: 36px; font-weight: 800;
+  letter-spacing: -1px; margin-bottom: 16px; line-height: 1.2;
+}
+.section-desc {
+  font-size: 16px; color: var(--text-secondary); max-width: 480px; line-height: 1.7;
+}
+
+/* FEATURES */
+.features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
+.feature-card {
+  padding: 32px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+.feature-card:hover { border-color: rgba(245,158,11,0.3); }
+.feature-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 4px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 11px; font-weight: 600; margin-bottom: 16px;
+}
+.feature-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.feature-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* CASE */
+.case-section { background: var(--surface); border-radius: 20px; padding: 64px; margin-top: 48px; }
+.case-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
+.case-quote {
+  font-size: 20px; font-style: italic; color: var(--text); line-height: 1.6;
+  border-left: 3px solid var(--accent); padding-left: 20px; max-width: 500px;
+}
+.case-author { font-size: 13px; color: var(--text-secondary); margin-top: 12px; font-style: normal; }
+.case-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.case-result {
+  text-align: center; padding: 24px; border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.case-result-value {
+  font-family: var(--font-display); font-size: 28px; font-weight: 800;
+  color: var(--accent);
+}
+.case-result-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+/* PRICING */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.price-card {
+  padding: 36px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+.price-card.featured { border-color: var(--accent); }
+.price-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.price-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+.price-amount {
+  font-family: var(--font-display); font-size: 32px; font-weight: 800;
+  margin-bottom: 4px;
+}
+.price-card.featured .price-amount { color: var(--accent); }
+.price-period { font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; }
+.price-list { list-style: none; margin-bottom: 28px; }
+.price-list li {
+  padding: 6px 0; font-size: 13px; color: var(--text-secondary);
+  display: flex; align-items: center; gap: 8px;
+}
+.price-list li::before { content: '—'; color: var(--accent); }
+.price-btn {
+  display: block; text-align: center; padding: 11px;
+  border-radius: 8px; font-weight: 600; font-size: 14px;
+  text-decoration: none; transition: all 0.2s;
+  border: 1px solid var(--border); color: var(--text);
+}
+.price-btn:hover { border-color: var(--accent); color: var(--accent); }
+.price-card.featured .price-btn {
+  background: var(--accent); color: #000; border-color: var(--accent);
+}
+
+/* CTA */
+.final-cta {
+  padding: 100px 0; text-align: center;
+  border-top: 1px solid var(--border);
+}
+.final-cta h2 {
+  font-family: var(--font-display); font-size: 40px; font-weight: 800;
+  letter-spacing: -1.5px; margin-bottom: 16px;
+}
+.final-cta p { font-size: 17px; color: var(--text-secondary); margin-bottom: 32px; }
+
+/* FOOTER */
+footer {
+  padding: 32px 0; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--text-secondary);
+}
+footer .container { display: flex; justify-content: space-between; align-items: center; }
+footer a { color: var(--text-secondary); text-decoration: none; }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 32px; }
+  .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .case-results { grid-template-columns: repeat(2, 1fr); }
+  .trust-bar .container { flex-wrap: wrap; gap: 32px; }
+  .case-header { flex-direction: column; gap: 24px; }
+  nav ul { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo"><span class="logo-u">U</span>NIKA</div>
+    <ul>
+      <li><a href="#">Услуги</a></li>
+      <li><a href="#">Кейсы</a></li>
+      <li><a href="#">Цены</a></li>
+      <li><a href="#">Контакты</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Связаться</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">AI-автоматизация · Ташкент</div>
+    <h1>AI-агенты для <em>автоматизации</em> вашего бизнеса</h1>
+    <p>Проектируем, внедряем и поддерживаем AI-системы, которые берут на себя рутину ваших отделов. Фиксированная стоимость, гарантия результата.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">Обсудить проект</a>
+      <a href="#" class="btn-secondary">Посмотреть кейсы</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-item">
+      <div class="trust-value">20+</div>
+      <div class="trust-label">компаний</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-value">47</div>
+      <div class="trust-label">агентов в продакшене</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-value">2 нед</div>
+      <div class="trust-label">до первых результатов</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-value">IT Park</div>
+      <div class="trust-label">резиденты</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-label">Что автоматизируем</div>
+    <h2 class="section-title">Каждый отдел — быстрее</h2>
+    <p class="section-desc">AI-агенты интегрируются в ваши системы и выполняют задачи без участия человека.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-tag">Финансы</div>
+        <h3>Обработка счетов и отчётность</h3>
+        <p>AI подключается к 1С и банковским выпискам. Закрытие месяца — 2 часа вместо 5 дней. Сверка без ошибок.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-tag">Маркетинг</div>
+        <h3>Контент и аналитика</h3>
+        <p>Генерация постов для 4 платформ, анализ конкурентов, SEO-тексты. 30 минут вместо 5 часов на единицу контента.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-tag">HR</div>
+        <h3>Рекрутинг и онбординг</h3>
+        <p>Скрининг резюме за 30 секунд, автоматизация расписания интервью, программа адаптации новых сотрудников.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-tag">Продажи</div>
+        <h3>Лиды и CRM</h3>
+        <p>Обогащение лидов, персонализированные письма, автоматизация воронки. 100+ лидов в день вместо 15-20.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">Кейс</div>
+    <h2 class="section-title">Реальные результаты</h2>
+    <div class="case-section">
+      <div class="case-header">
+        <div>
+          <div class="case-quote">
+            «Лучшая инвестиция из всех, что мы сделали в 2025 году. Окупилось за первый месяц.»
+            <div class="case-author">— COO, e-commerce компания, 80 сотрудников, Ташкент</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-results">
+        <div class="case-result">
+          <div class="case-result-value">56x</div>
+          <div class="case-result-label">ускорение обработки</div>
+        </div>
+        <div class="case-result">
+          <div class="case-result-value">$15K</div>
+          <div class="case-result-label">экономия в месяц</div>
+        </div>
+        <div class="case-result">
+          <div class="case-result-value">5 дн → 2 ч</div>
+          <div class="case-result-label">закрытие месяца</div>
+        </div>
+        <div class="case-result">
+          <div class="case-result-value">30 дней</div>
+          <div class="case-result-label">до окупаемости</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label" style="text-align:center">Стоимость</div>
+    <h2 class="section-title" style="text-align:center">Три пакета. Фиксированная цена.</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-desc">Попробовать AI с минимальным риском</div>
+        <div class="price-amount">$3 500</div>
+        <div class="price-period">единоразово · 2 недели</div>
+        <ul class="price-list">
+          <li>3 AI-агента</li>
+          <li>3 интеграции</li>
+          <li>Обучение команды</li>
+          <li>100% возврат за 30 дней</li>
+        </ul>
+        <a href="#" class="price-btn">Выбрать</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-name">Professional</div>
+        <div class="price-desc">Автоматизация 2-3 отделов</div>
+        <div class="price-amount">$10 000</div>
+        <div class="price-period">единоразово · 4-6 недель</div>
+        <ul class="price-list">
+          <li>10 AI-агентов</li>
+          <li>Multi-agent системы</li>
+          <li>Мониторинг и дашборды</li>
+          <li>1 месяц приоритетной поддержки</li>
+          <li>Гарантия ROI 200%+</li>
+        </ul>
+        <a href="#" class="price-btn">Выбрать</a>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Enterprise</div>
+        <div class="price-desc">Полная AI-трансформация</div>
+        <div class="price-amount">$25 000+</div>
+        <div class="price-period">единоразово · 8-12 недель</div>
+        <ul class="price-list">
+          <li>30+ AI-агентов</li>
+          <li>Self-hosted инфраструктура</li>
+          <li>Выделенный специалист</li>
+          <li>3 месяца премиум-поддержки</li>
+        </ul>
+        <a href="#" class="price-btn">Обсудить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <h2>Начните с бесплатного аудита</h2>
+    <p>Покажем, какие процессы в вашей компании можно автоматизировать и сколько вы сэкономите.</p>
+    <a href="#" class="btn-primary">Записаться →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>© 2026 UNIKA Solutions · IT Park Uzbekistan</div>
+    <div style="display: flex; gap: 20px;">
+      <a href="#">Telegram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">contact@unika-digital.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

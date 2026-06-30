@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIKA Solutions — Мокап 1: Корпоративный минимализм</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #111827;
+  --text-secondary: #6b7280;
+  --accent: #1e40af;
+  --accent-light: #3b82f6;
+  --accent-bg: #eff6ff;
+  --border: #e5e7eb;
+  --font-display: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+nav .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 20px;
+  color: var(--accent); letter-spacing: -0.5px;
+}
+.logo span { color: var(--text); }
+nav ul { display: flex; gap: 32px; list-style: none; }
+nav a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+nav a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--accent); color: #fff; padding: 8px 20px;
+  border-radius: 8px; font-size: 14px; font-weight: 600;
+  text-decoration: none; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--accent-light); color: #fff; }
+
+/* HERO */
+.hero {
+  padding: 160px 0 100px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.hero-badge {
+  display: inline-block; padding: 6px 14px; border-radius: 20px;
+  background: var(--accent-bg); color: var(--accent); font-size: 13px;
+  font-weight: 600; margin-bottom: 24px; letter-spacing: 0.3px;
+}
+.hero h1 {
+  font-family: var(--font-display); font-size: 48px; font-weight: 800;
+  line-height: 1.15; letter-spacing: -1.5px; color: var(--text);
+  margin-bottom: 20px;
+}
+.hero p {
+  font-size: 18px; color: var(--text-secondary); line-height: 1.7;
+  margin-bottom: 32px; max-width: 480px;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff; padding: 14px 28px;
+  border-radius: 10px; font-size: 16px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.hero-cta:hover { background: #1e3a8a; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30,64,175,0.3); }
+.hero-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--accent); padding: 14px 28px;
+  font-size: 16px; font-weight: 600; text-decoration: none;
+}
+.hero-visual {
+  background: var(--accent-bg); border-radius: 16px; padding: 48px;
+  border: 1px solid #dbeafe;
+}
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.stat-card {
+  background: #fff; border-radius: 12px; padding: 24px;
+  border: 1px solid var(--border);
+}
+.stat-number {
+  font-family: var(--font-display); font-size: 36px; font-weight: 800;
+  color: var(--accent); letter-spacing: -1px;
+}
+.stat-label { font-size: 13px; color: var(--text-secondary); margin-top: 4px; font-weight: 500; }
+
+/* SECTION */
+section { padding: 80px 0; }
+section:nth-child(even) { background: #fff; }
+.section-label {
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: 36px; font-weight: 800;
+  letter-spacing: -1px; margin-bottom: 16px; line-height: 1.2;
+}
+.section-desc {
+  font-size: 17px; color: var(--text-secondary); max-width: 560px; line-height: 1.7;
+}
+.section-header { margin-bottom: 48px; }
+
+/* PROBLEM */
+.problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.problem-card {
+  padding: 32px; border-radius: 12px; border: 1px solid var(--border);
+  background: #fff; transition: border-color 0.2s;
+}
+.problem-card:hover { border-color: #93c5fd; }
+.problem-icon { font-size: 28px; margin-bottom: 16px; }
+.problem-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.problem-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* SOLUTION */
+.solution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.solution-card {
+  padding: 32px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+}
+.solution-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent);
+}
+.solution-number {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  color: var(--accent); margin-bottom: 16px;
+}
+.solution-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.solution-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* CASE */
+.case-card {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  padding: 48px; border-radius: 16px; background: #fff;
+  border: 1px solid var(--border); align-items: center;
+}
+.case-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 16px;
+  background: var(--accent-bg); color: var(--accent); font-size: 12px;
+  font-weight: 600; margin-bottom: 16px;
+}
+.case-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+.case-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+.case-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.case-metric {
+  text-align: center; padding: 16px; border-radius: 10px;
+  background: var(--accent-bg);
+}
+.case-metric-value {
+  font-family: var(--font-display); font-size: 24px; font-weight: 800;
+  color: var(--accent);
+}
+.case-metric-label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+/* PRICING */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pricing-card {
+  padding: 36px; border-radius: 16px; background: #fff;
+  border: 1px solid var(--border); position: relative;
+}
+.pricing-card.featured {
+  border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent);
+}
+.pricing-card.featured::after {
+  content: 'Популярный'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  padding: 4px 16px; border-radius: 12px; background: var(--accent);
+  color: #fff; font-size: 12px; font-weight: 600;
+}
+.pricing-tier {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 8px;
+}
+.pricing-price {
+  font-family: var(--font-display); font-size: 36px; font-weight: 800;
+  color: var(--accent); margin-bottom: 4px;
+}
+.pricing-period { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+.pricing-features { list-style: none; margin-bottom: 32px; }
+.pricing-features li {
+  padding: 8px 0; font-size: 14px; color: var(--text-secondary);
+  border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; gap: 8px;
+}
+.pricing-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+.pricing-btn {
+  display: block; text-align: center; padding: 12px;
+  border-radius: 10px; font-weight: 600; font-size: 14px;
+  text-decoration: none; transition: all 0.2s;
+  border: 2px solid var(--accent); color: var(--accent); background: transparent;
+}
+.pricing-btn:hover { background: var(--accent); color: #fff; }
+.pricing-card.featured .pricing-btn {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* CTA SECTION */
+.cta-section {
+  padding: 80px 0; background: var(--accent); color: #fff; text-align: center;
+}
+.cta-section h2 {
+  font-family: var(--font-display); font-size: 36px; font-weight: 800;
+  margin-bottom: 16px; letter-spacing: -1px;
+}
+.cta-section p { font-size: 18px; opacity: 0.85; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-btn {
+  display: inline-flex; padding: 14px 32px; border-radius: 10px;
+  background: #fff; color: var(--accent); font-weight: 700; font-size: 16px;
+  text-decoration: none; transition: all 0.2s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+/* FOOTER */
+footer {
+  padding: 48px 0; background: var(--text); color: rgba(255,255,255,0.6);
+  font-size: 14px;
+}
+footer .container { display: flex; justify-content: space-between; align-items: center; }
+footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: 32px; }
+  .problem-grid, .solution-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .case-card { grid-template-columns: 1fr; }
+  nav ul { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="logo">UNIKA <span>Solutions</span></div>
+    <ul>
+      <li><a href="#">Услуги</a></li>
+      <li><a href="#">Кейсы</a></li>
+      <li><a href="#">Цены</a></li>
+      <li><a href="#">О нас</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Обсудить проект</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">AI-автоматизация для бизнеса</div>
+        <h1>Внедряем AI&#8209;агентов, которые работают за&nbsp;вашу команду</h1>
+        <p>Автоматизируем рутинные процессы в маркетинге, финансах, HR и продажах. Результат через 2-4 недели, окупаемость — за 2 месяца.</p>
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+          <a href="#" class="hero-cta">Бесплатная консультация →</a>
+          <a href="#" class="hero-secondary">Посмотреть кейсы</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-number">47</div>
+            <div class="stat-label">AI-агентов внедрено</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">90 дн</div>
+            <div class="stat-label">до полной трансформации</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">500%+</div>
+            <div class="stat-label">средний ROI за год</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">2 нед</div>
+            <div class="stat-label">до первых результатов</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Проблема</div>
+      <h2 class="section-title">Ваша команда тратит 60% времени на&nbsp;рутину</h2>
+      <p class="section-desc">Обработка документов, ответы на типовые запросы, подготовка отчётов — всё это можно автоматизировать.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">📊</div>
+        <h3>Финансы и бухгалтерия</h3>
+        <p>Закрытие месяца занимает 5 дней. Ручной ввод данных, сверка счетов, формирование отчётов.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📝</div>
+        <h3>Маркетинг и контент</h3>
+        <p>Один пост = 5 часов работы. Копирайтинг, адаптация под платформы, аналитика конкурентов.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">👥</div>
+        <h3>HR и рекрутинг</h3>
+        <p>10 минут на каждое резюме. При 50 откликах в день — целый рабочий день на скрининг.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Решение</div>
+      <h2 class="section-title">Как мы работаем</h2>
+      <p class="section-desc">Три этапа от аудита до работающей системы.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <div class="solution-number">01</div>
+        <h3>Аудит процессов</h3>
+        <p>Анализируем ваши бизнес-процессы, находим точки автоматизации с максимальным ROI. 3-5 дней.</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-number">02</div>
+        <h3>Внедрение AI-агентов</h3>
+        <p>Разрабатываем и интегрируем агентов в ваши системы — 1С, CRM, мессенджеры, почта. 2-4 недели.</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-number">03</div>
+        <h3>Обучение и поддержка</h3>
+        <p>Обучаем команду, настраиваем мониторинг, поддерживаем и оптимизируем. Гарантия результата.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Кейс</div>
+      <h2 class="section-title">E-commerce, 80 сотрудников</h2>
+    </div>
+    <div class="case-card">
+      <div>
+        <div class="case-tag">Финансы и бухгалтерия</div>
+        <h3>Закрытие месяца: 5 дней → 2 часа</h3>
+        <p>Автоматизировали обработку счетов, банковские сверки и формирование отчётности. AI-агент интегрирован с 1С и банковскими выписками.</p>
+        <p style="font-size: 14px; color: var(--text-secondary);">«Лучшая инвестиция, которую мы сделали в 2025 году» — COO</p>
+      </div>
+      <div class="case-metrics">
+        <div class="case-metric">
+          <div class="case-metric-value">56x</div>
+          <div class="case-metric-label">ускорение</div>
+        </div>
+        <div class="case-metric">
+          <div class="case-metric-value">$15K</div>
+          <div class="case-metric-label">экономия / мес</div>
+        </div>
+        <div class="case-metric">
+          <div class="case-metric-value">1200%</div>
+          <div class="case-metric-label">ROI за год</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="container">
+    <div class="section-header" style="text-align: center;">
+      <div class="section-label">Пакеты</div>
+      <h2 class="section-title">Прозрачное ценообразование</h2>
+      <p class="section-desc" style="margin: 0 auto;">Фиксированная стоимость. Без скрытых платежей. Гарантия результата.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price">$3 500</div>
+        <div class="pricing-period">единоразово · 2 недели</div>
+        <ul class="pricing-features">
+          <li>3 AI-агента</li>
+          <li>Интеграция с 3 системами</li>
+          <li>2 недели поддержки</li>
+          <li>Обучение команды (2 часа)</li>
+          <li>Возврат 100% за 30 дней</li>
+        </ul>
+        <a href="#" class="pricing-btn">Начать</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-tier">Professional</div>
+        <div class="pricing-price">$10 000</div>
+        <div class="pricing-period">единоразово · 4-6 недель</div>
+        <ul class="pricing-features">
+          <li>10 AI-агентов</li>
+          <li>Multi-agent системы</li>
+          <li>5+ интеграций</li>
+          <li>1 месяц приоритетной поддержки</li>
+          <li>Мониторинг и дашборды</li>
+          <li>Гарантия ROI 200%+</li>
+        </ul>
+        <a href="#" class="pricing-btn">Обсудить</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-price">$25 000+</div>
+        <div class="pricing-period">единоразово · 8-12 недель</div>
+        <ul class="pricing-features">
+          <li>30+ AI-агентов</li>
+          <li>Выделенный специалист</li>
+          <li>Self-hosted инфраструктура</li>
+          <li>3 месяца премиум-поддержки</li>
+          <li>Enterprise-интеграции</li>
+          <li>Квартальные стратегические review</li>
+        </ul>
+        <a href="#" class="pricing-btn">Запросить КП</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Готовы автоматизировать?</h2>
+    <p>Бесплатный аудит процессов — покажем, где AI сэкономит вам время и деньги.</p>
+    <a href="#" class="cta-btn">Записаться на консультацию</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div>© 2026 UNIKA Solutions. Резиденты IT Park Uzbekistan.</div>
+    <div style="display: flex; gap: 24px;">
+      <a href="#">Telegram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

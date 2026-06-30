@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIKA Solutions — Варианты дизайна</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fafafa; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+.wrap { max-width: 640px; width: 100%; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -1px; margin-bottom: 8px; }
+.sub { font-size: 15px; color: #888; margin-bottom: 40px; }
+.card { display: block; padding: 24px; border: 1px solid #222; border-radius: 12px; margin-bottom: 12px; text-decoration: none; color: #fafafa; transition: all 0.2s; }
+.card:hover { border-color: #555; background: #111; transform: translateX(4px); }
+.card-num { font-size: 12px; color: #666; font-weight: 600; margin-bottom: 6px; }
+.card-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.card-desc { font-size: 13px; color: #888; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 8px; }
+.tag-light { background: #1a1a2e; color: #7c8aff; }
+.tag-dark { background: #1a1a0e; color: #f5c842; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UNIKA Solutions</h1>
+  <div class="sub">4 варианта дизайна сайта. Выберите, какой ближе.</div>
+
+  <a href="mock-1-corporate-minimal.html" class="card">
+    <div class="card-num">ВАРИАНТ 1</div>
+    <div class="card-title">Корпоративный минимализм <span class="tag tag-light">светлый</span></div>
+    <div class="card-desc">Белый фон, синий акцент, шрифт Manrope. Строго, как McKinsey. Двухколоночный hero.</div>
+  </a>
+
+  <a href="mock-2-dark-premium.html" class="card">
+    <div class="card-num">ВАРИАНТ 2</div>
+    <div class="card-title">Тёмный премиум <span class="tag tag-dark">тёмный</span></div>
+    <div class="card-desc">Чёрный фон, янтарный акцент, Plus Jakarta Sans. Как Stripe/Linear. Кейс с цитатой.</div>
+  </a>
+
+  <a href="mock-3-swiss-clean.html" class="card">
+    <div class="card-num">ВАРИАНТ 3</div>
+    <div class="card-title">Швейцарская чистота <span class="tag tag-light">светлый</span></div>
+    <div class="card-desc">Белый, чёрный текст, нулевой акцент. DM Sans. Максимально строго, как юрфирма.</div>
+  </a>
+
+  <a href="mock-4-gradient-modern.html" class="card">
+    <div class="card-num">ВАРИАНТ 4</div>
+    <div class="card-title">Градиентный модерн <span class="tag tag-dark">тёмный</span></div>
+    <div class="card-desc">Тёмный с сине-фиолетовым. Bento-grid, сдержанный. Ближе к текущему, но чище.</div>
+  </a>
+</div>
+</body>
+</html>
